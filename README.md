@@ -11,7 +11,8 @@
 	
 ## Circuit Diagram:
 
- 
+ <img width="696" height="644" alt="image" src="https://github.com/user-attachments/assets/1db5318e-c02c-43a6-aa44-703f72cd9bc5" />
+
 
 
 
@@ -57,10 +58,43 @@ Step 7: Save Your Work
 •	Save the Circuit: Click "Save" to keep your circuit design and code for future use.
 
 ## Program:
+int LED1 = 12;
+int LED2 = 11;
+int buzzer = 10;
+int gas_sensor = A5;
+int sensorThreshold = 80;
 
+void setup(){
+  pinMode(LED1, OUTPUT);
+  pinMode(LED2, OUTPUT);
+  pinMode(buzzer, OUTPUT);
+  pinMode(gas_sensor, INPUT);
+  Serial.begin(9600);
+}
+void loop()
+{
+  int analogSensor = analogRead(gas_sensor);
+  Serial.print("SENSOR: ");
+  Serial.println(analogSensor);
+  
+  if(analogSensor > sensorThreshold)
+  {
+    digitalWrite(LED1 , HIGH);
+    digitalWrite(LED2 , LOW);
+    tone(buzzer,1000,350);
+  }
+  else
+  {
+    digitalWrite(LED1, LOW);
+    digitalWrite(LED2, HIGH);
+    noTone(buzzer);
+  }
+  delay(100);
+}
 ## Output:
+<img width="1046" height="488" alt="image" src="https://github.com/user-attachments/assets/fffdc50d-eab8-4024-9974-2dade3b943f2" />
 
    
 
 ## Result:
-
+Thus we measure the air quality using Gas Sensor MQ-2 with Arduino UNO Board/ESP-32 using Tinker CAD.
